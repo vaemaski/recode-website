@@ -12,7 +12,7 @@ keywords: [html, web development, attributes, values, html attributes, html valu
 
 Welcome to the **Selecting Data** module! This foundational learning path is designed to help you master the basics of querying data, particularly focusing on how to retrieve specific information from databases effectively.
 
-### 📘 Using Coditions
+### 📘 Using Conditions
 
 In this tutorial, you'll learn how to interpret and use rows in a database table. Tables are essential to storing structured data, and each **row** in a table represents a unique **item or record**.
 > The first step in filtering is selecting the Items
@@ -106,9 +106,9 @@ WHERE type = 'pro';
 
 
 :::tip
- When requesting data with SQL staments like SELECT, we say that we are making a query.
-From helps in select the name col from
-While not necessary but its a good practice to finish the sql queries with;
+When requesting data with SQL statements like SELECT, we say that we are making a query.
+From helps in selecting columns from the target table.
+While not necessary but it's a good practice to finish the sql queries with;
 
 
 By following these best practices, 
@@ -120,7 +120,7 @@ By following these best practices,
 
 > The values like text values are writtern between single quotes. 
 
-> We can also use the numeric properties , it dont need to put in the quotes. 
+> We can also use the numeric values, we dont need to put them in quotes. 
 
 > the = sign check if the two values are equal. 
 
@@ -160,7 +160,7 @@ WHERE major = 'Biology';
 
 ## 🧹 Selecting Unique Values with numeric
 
-We can also use `=` with numeric properties, like selecting only students that have the year value `1`.
+DISTINCT removes duplicate rows from the result set, returning only unique values or combinations..
 
 ---
 
@@ -179,18 +179,18 @@ We can also use `=` with numeric properties, like selecting only students that h
 <TabItem value="SQL Code" label="SQL Code">
   
   ```sql title="Creating SQL Tables. "
-SELECT *
-FROM students
+SELECT DISTINCT major 
+FROM students 
 WHERE year = 1;
     ```
 
     </TabItem>
     
     <TabItem value="how-git-works" label="Output">
-| name        | year | major   |
-| ----------- | ---- | ------- |
-| Ava Smith   | 1    | Biology |
-| Luis Garcia | 1    | Physics |
+| major   |
+| ------- |
+| Biology |
+| Physics |
 
 
     </TabItem>
@@ -199,10 +199,10 @@ WHERE year = 1;
 
 :::
 
-## 🧹 Filtering coloumns
+## 🧹 Filtering columns
 
-When using contions we dont have to select all coloumns with *, we can select only a couple like name and year. 
-> We dont have to select all colouns when filtering. 
+When using conditions we dont have to select all columns with *, we can select only a couple like name and year. 
+> We dont have to select all columns when filtering. 
 
 ---
 
@@ -221,7 +221,7 @@ When using contions we dont have to select all coloumns with *, we can select on
 <TabItem value="SQL Code" label="SQL Code">
   
   ```sql title="Creating SQL Tables. "
-SELECT *
+SELECT name, year
 FROM students
 WHERE year = 1;
     ```
@@ -229,10 +229,10 @@ WHERE year = 1;
     </TabItem>
     
     <TabItem value="how-git-works" label="Output">
-| name        | year | major   |
-| ----------- | ---- | ------- |
-| Ava Smith   | 1    | Biology |
-| Luis Garcia | 1    | Physics |
+| name        | year |
+| ----------- | ---- |
+| Ava Smith   | 1    |
+| Luis Garcia | 1    |
 
 
 
